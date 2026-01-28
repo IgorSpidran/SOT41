@@ -1,24 +1,29 @@
 import tkinter as tk
 from tkinter import messagebox
+from gui import create_main_window  # імпортуємо оформлення
+
+parameters = []  # список для збереження параметрів
 
 
-# Функції для кнопок
 def enter_parameters():
     param_window = tk.Toplevel(root)
     param_window.title("Введення параметрів")
+    param_window.geometry("400x250")
+    param_window.configure(bg="#f0f8ff")
 
-    tk.Label(param_window, text="Введіть параметри:").pack(pady=5)
-    entry1 = tk.Entry(param_window)
-    entry1.pack(pady=5)
-    entry2 = tk.Entry(param_window)
-    entry2.pack(pady=5)
+    tk.Label(param_window, text="Введіть параметри:", bg="#f0f8ff", font=("Arial", 12, "bold")).pack(pady=10)
+    entry1 = tk.Entry(param_window, font=("Arial", 12))
+    entry1.pack(pady=5, ipadx=10, ipady=5)
+    entry2 = tk.Entry(param_window, font=("Arial", 12))
+    entry2.pack(pady=5, ipadx=10, ipady=5)
 
     def save_params():
         parameters.append((entry1.get(), entry2.get()))
         messagebox.showinfo("Збережено", f"Параметри збережено: {entry1.get()}, {entry2.get()}")
         param_window.destroy()
 
-    tk.Button(param_window, text="Зберегти", command=save_params).pack(pady=5)
+    tk.Button(param_window, text="Зберегти", command=save_params, bg="#4caf50", fg="white",
+              font=("Arial", 12, "bold")).pack(pady=15, ipadx=10, ipady=5)
 
 
 def compare_characteristics():
@@ -43,15 +48,8 @@ def exit_app():
 
 # Основне вікно
 root = tk.Tk()
-root.title("Додаток для порівняння характеристик")
-root.geometry("300x300")
+root.state('zoomed')  # на весь екран
 
-parameters = []  # Список для збереження параметрів
-
-# Кнопки
-tk.Button(root, text="Введення параметрів", command=enter_parameters, width=30).pack(pady=10)
-tk.Button(root, text="Порівняння характеристик", command=compare_characteristics, width=30).pack(pady=10)
-tk.Button(root, text="Характеристики окремих заповнень", command=view_characteristics, width=30).pack(pady=10)
-tk.Button(root, text="Вихід", command=exit_app, width=30).pack(pady=10)
+create_main_window(root, enter_parameters, compare_characteristics, view_characteristics, exit_app)
 
 root.mainloop()
