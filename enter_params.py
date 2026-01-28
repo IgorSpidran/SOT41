@@ -28,10 +28,10 @@ def open_parameter_window(root, parameters, current_values, update_label_callbac
         if not a_value or not r_value:
             messagebox.showwarning("Помилка", "Будь ласка, введіть обидва параметри!")
             return
-        parameters.append((a_value, r_value))
+        parameters.clear()  # видаляємо старі параметри
+        parameters.append((a_value, r_value))  # зберігаємо нові
         current_values["a"] = a_value
         current_values["r"] = r_value
-        # Оновлюємо лейбл на головному вікні
         update_label_callback(a_value, r_value)
         messagebox.showinfo("Збережено", f"Параметри збережено: a={a_value}, r={r_value}")
         param_window.destroy()
